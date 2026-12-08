@@ -17,7 +17,7 @@ nancy_start = comics.directory.get_start_date("nancy")
 
 bot = commands.Bot()
 
-bot.load_extension("cogs.cache")
+# bot.load_extension("cogs.cache")
 
 commandnames = [
     ("calvin", "calvinandhobbes", "Calvin and Hobbes"),
