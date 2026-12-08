@@ -7,5 +7,6 @@ RUN python -m playwright install --with-deps
 
 COPY comics ./comics
 COPY cogs ./cogs
+COPY lcj_withurls.txt ./lcj_withurls.txt
 COPY oona.py ./oona.py
 CMD ["python", "oona.py"]

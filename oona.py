@@ -8,6 +8,9 @@ from asyncio import sleep
 
 DISCORD_KEY = os.environ.get("DISCORD_KEY")
 
+with open("lcj_withurls.txt", "r") as f:
+    lcjpics = [x.split("\t") for x in f.readlines()]
+
 all_comics = comics.directory.listall()
 
 nancy_start = comics.directory.get_start_date("nancy")
@@ -110,6 +113,24 @@ async def get_comic(ctx, endpoint, date, daterange=None):
 #    )
 #    async def get_comic(ctx, date):
 #        await make_f(ctx, date)()
+
+
+@bot.slash_command(
+    name="lcj", description="pull up a random Lights Camera Jackson celeb photo"
+)
+async def lcj(ctx):
+    photo = choice(lcjpics)
+    await ctx.respond(
+        embed=discord.Embed(
+            title=photo[0],
+            author=discord.EmbedAuthor("Jackson Murphy"),
+            description=photo[3],
+            image=photo[2],
+            color=discord.Colour.green(),
+            url=photo[1],
+            footer=discord.EmbedFooter(text="lights-camera-jackson.com"),
+        )
+    )
 
 
 @bot.slash_command(
