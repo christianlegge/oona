@@ -9,7 +9,7 @@ from asyncio import sleep
 DISCORD_KEY = os.environ.get("DISCORD_KEY")
 
 with open("lcj_withurls.txt", "r") as f:
-    lcjpics = [x.split("\t") for x in f.readlines()]
+    lcjpics = [x.strip().split("\t") for x in f.readlines()]
 
 all_comics = comics.directory.listall()
 
@@ -123,7 +123,7 @@ async def lcj(ctx):
     await ctx.respond(
         embed=discord.Embed(
             title=photo[0],
-            author=discord.EmbedAuthor("Jackson Murphy"),
+            author=discord.EmbedAuthor(f"{photo[4]} By Jackson Murphy"),
             description=photo[3],
             image=photo[2],
             color=discord.Colour.green(),
