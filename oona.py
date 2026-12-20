@@ -2,9 +2,11 @@ import comics
 import datetime
 import discord
 from discord.ext import commands
+import io
 import os
 from random import randint, choice
 from asyncio import sleep
+import requests
 
 DISCORD_KEY = os.environ.get("DISCORD_KEY")
 
@@ -120,17 +122,29 @@ async def get_comic(ctx, endpoint, date, daterange=None):
 )
 async def lcj(ctx):
     photo = choice(lcjpics)
-    await ctx.respond(
-        embed=discord.Embed(
-            title=photo[0],
-            author=discord.EmbedAuthor(f"{photo[4]} By Jackson Murphy"),
-            description=photo[3],
-            image=photo[2],
-            color=discord.Colour.green(),
-            url=photo[1],
-            footer=discord.EmbedFooter(text="lights-camera-jackson.com"),
-        )
+    embed = discord.Embed(
+        title=photo[0],
+        author=discord.EmbedAuthor(f"{photo[4]} By Jackson Murphy"),
+        description=photo[3],
+        # image=photo[2],
+        color=discord.Colour.green(),
+        url=photo[1].replace("http://", "https://"),
+        footer=discord.EmbedFooter(text="lights-camera-jackson.com"),
     )
+
+    file = None
+
+    if embed.image is None or embed.image.height is None or embed.image.height == 0:
+        img = requests.get(photo[2]).content
+        file = discord.File(io.BytesIO(img), filename="lcj.jpg", description=photo[3])
+        pass
+
+    response_msg = await ctx.respond(
+        embed=embed,
+        file=file,
+    )
+    # await sleep(3)
+    # await response_msg.edit(embed=embed)
 
 
 @bot.slash_command(
